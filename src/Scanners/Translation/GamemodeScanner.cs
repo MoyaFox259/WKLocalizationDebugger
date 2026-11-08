@@ -40,7 +40,7 @@ namespace WKLocalizationDebugger.Scanners
             );
             RegisterOriginalText(
                 "Gamemodes",
-                "NewGameTexts",
+                "GamemodeNewGameTexts",
                 gamemode.newGameText
             );
             RegisterOriginalText(
@@ -63,7 +63,7 @@ namespace WKLocalizationDebugger.Scanners
                     if (medal is null) continue;
                     RegisterOriginalText(
                         "Gamemodes",
-                        "MedalTitles",
+                        "GamemodeMedalTitles",
                         medal.medalTitle + ch.medalAppend
                     );
                 }
@@ -85,7 +85,7 @@ namespace WKLocalizationDebugger.Scanners
             );
             RegisterOriginalText(
                 "Gamemodes",
-                "ModifierUnlockDescriptions",
+                "ModifierAppends",
                 "-" + gamemodeSetting.nameAppend
             );
         }
