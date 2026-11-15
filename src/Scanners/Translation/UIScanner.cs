@@ -13,6 +13,7 @@ namespace WKLocalizationDebugger.Scanners
         {
             Scan<UI_Page>(o => HandlePage(o));
             Scan<OS_Tooltip>(o => HandleTooltip(o));
+            HandleColorSettingsSet(SettingsManager.GetColorSettingsSet());
             Scan<UI_GamemodeText>(o => HandleGamemodeText(o));
             Scan<UT_StatText>(o => HandleStatText(o));
             Scan<UT_RoachTextCounter>(o => HandleRoachTextCounter(o));
@@ -39,6 +40,23 @@ namespace WKLocalizationDebugger.Scanners
                 "QuietOS",
                 "Tooltips",
                 tooltip.tip
+            );
+        }
+
+        public void HandleColorSettingsSet(ColorSettingsSet colorSettingsSet)
+        {
+            if (colorSettingsSet is null) return;
+            colorSettingsSet.colorSettings
+                ?.ForEach(i => HandleColorSetting(i));
+        }
+
+        public void HandleColorSetting(ColorSetting colorSetting)
+        {
+            if (colorSetting is null) return;
+            RegisterOriginalText(
+                "MainMenu",
+                "ShimmerColorTitles",
+                colorSetting.title
             );
         }
 
