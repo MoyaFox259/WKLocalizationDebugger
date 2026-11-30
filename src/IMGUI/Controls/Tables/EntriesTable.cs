@@ -36,9 +36,68 @@ namespace WKLocalizationDebugger.IMGUI.Controls
         {
             SearchString = "";
             LastSearchString = "";
-            SelectedIndex = 0;
-            SelectedColumn = 0;
+            SelectedIndex = -1;
+            SelectedColumn = -1;
             UpdateFilteredIndexes();
+        }
+
+        public virtual void SetSource(List<TEntry> source)
+        {
+            var selectedIndex = -1;
+            if (
+                source != null
+                && source.Count > 0
+                && TryGetEntry(SelectedIndex, out TEntry selectedEntry)
+            )
+            {
+                selectedIndex =
+                    source.FindIndex(e => object.Equals(e, selectedEntry));
+            }
+            SelectedIndex = selectedIndex;
+            Source = source;
+            UpdateFilteredIndexes();
+        }
+
+        public virtual void UpdateFilteredIndexes()
+        {
+            if (Source is null || Source.Count == 0)
+            {
+                FilteredIndexes = [];
+                IsFiltered = false;
+                return;
+            }
+            var skipSearching = string.IsNullOrWhiteSpace(LastSearchString);
+            var filteredIndexes = new List<int>();
+            for (var index = 0; index < Source.Count; index++)
+            {
+                for (var column = 0; column < ColumnCount; column++)
+                {
+                    if (skipSearching)
+                    {
+                        filteredIndexes.Add(index);
+                        break;
+                    }
+                    var text = GetCellColoredText(index, column).Text ?? "";
+                    if (text.ToLower().Contains(LastSearchString))
+                    {
+                        filteredIndexes.Add(index);
+                        break;
+                    }
+                }
+            }
+            FilteredIndexes = filteredIndexes;
+            IsFiltered = !skipSearching;
+        }
+
+        public virtual bool TryGetEntry(int index, out TEntry entry)
+        {
+            if (Source is null || index < 0 || index >= Source.Count)
+            {
+                entry = default(TEntry);
+                return false;
+            }
+            entry = Source[index];
+            return true;
         }
 
         public virtual void Draw(ImGui gui)
@@ -64,7 +123,7 @@ namespace WKLocalizationDebugger.IMGUI.Controls
         public virtual void DrawSearchBar(ImGui gui)
         {
             if (
-                gui.TextEdit(ref SearchString, hint: SearchStringPlaceholder)
+                gui.IMETextEdit(ref SearchString, SearchStringPlaceholder)
                 && SearchString != null
             )
             {
@@ -138,61 +197,15 @@ namespace WKLocalizationDebugger.IMGUI.Controls
             SelectedIndex = index;
             SelectedColumn = column;
             if (
-                SelectedIndex < 0
-                || Source is null
-                || SelectedIndex >= Source.Count
-                || SelectedColumn < 0
-                || SelectedColumn >= ColumnCount
+                Source != null
+                && SelectedIndex >= 0
+                && SelectedIndex < Source.Count
+                && SelectedColumn >= 0
+                && SelectedColumn < ColumnCount
             )
             {
-                return;
+                OnCellSelected(SelectedIndex, SelectedColumn);
             }
-            OnCellSelected(SelectedIndex, SelectedColumn);
-        }
-
-        public virtual bool TryGetEntry(int index, out TEntry entry)
-        {
-            if (Source is null || index < 0 || index >= Source.Count)
-            {
-                entry = default(TEntry);
-                return false;
-            }
-            entry = Source[index];
-            return true;
-        }
-
-        public virtual void UpdateFilteredIndexes()
-        {
-            if (Source is null || Source.Count == 0)
-            {
-                FilteredIndexes = new();
-                IsFiltered = false;
-                return;
-            }
-            if (string.IsNullOrWhiteSpace(LastSearchString))
-            {
-                FilteredIndexes = Source.Select((_, i) => i).ToList();
-                IsFiltered = false;
-                return;
-            }
-            var filteredIndexes = new List<int>();
-            for (var index = 0; index < Source.Count; index++)
-            {
-                for (var column = 0; column < ColumnCount; column++)
-                {
-                    var text = GetCellColoredText(index, column).Text;
-                    if (
-                        text != null
-                        && text.ToLower().Contains(LastSearchString)
-                    )
-                    {
-                        filteredIndexes.Add(index);
-                        break;
-                    }
-                }
-            }
-            FilteredIndexes = filteredIndexes;
-            IsFiltered = true;
         }
 
         public virtual void OnCellSelected(int index, int column)

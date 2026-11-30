@@ -8,7 +8,7 @@
     <AssemblyName>WKLocalizationDebugger</AssemblyName>
     <RootNamespace>WKLocalizationDebugger</RootNamespace>
     <Product>WKLocalizationDebugger</Product>
-    <Version>0.1.0</Version>
+    <Version>0.3.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RestoreAdditionalProjectSources>
       https://api.nuget.org/v3/index.json;
@@ -23,7 +23,6 @@
     <Reference Include="ImuiBepInEx">
       <HintPath>libs\ImuiBepInEx.dll</HintPath>
       <CopyLocal>false</CopyLocal>
-      <Publicize>false</Publicize>
     </Reference>
     <Reference Include="WKLib">
       <HintPath>libs\WKLib.dll</HintPath>
@@ -39,6 +38,10 @@
       <HintPath>$(WhiteKnuckleDir)\White Knuckle_Data\Managed\Assembly-CSharp-firstpass.dll</HintPath>
       <CopyLocal>false</CopyLocal>
     </Reference>
+    <Reference Include="DarkMachineUI">
+      <HintPath>$(WhiteKnuckleDir)\White Knuckle_Data\Managed\DarkMachineUI.dll</HintPath>
+      <CopyLocal>false</CopyLocal>
+    </Reference>
     <Reference Include="UnityEngine">
       <HintPath>$(WhiteKnuckleDir)\White Knuckle_Data\Managed\UnityEngine.dll</HintPath>
       <CopyLocal>false</CopyLocal>
@@ -46,12 +49,10 @@
     <Reference Include="UnityEngine.UI">
       <HintPath>$(WhiteKnuckleDir)\White Knuckle_Data\Managed\UnityEngine.UI.dll</HintPath>
       <CopyLocal>false</CopyLocal>
-      <Publicize>true</Publicize>
     </Reference>
     <Reference Include="Unity.TextMeshPro">
       <HintPath>$(WhiteKnuckleDir)\White Knuckle_Data\Managed\Unity.TextMeshPro.dll</HintPath>
       <CopyLocal>false</CopyLocal>
-      <Publicize>true</Publicize>
     </Reference>
     <Reference Include="ALINE">
       <HintPath>$(WhiteKnuckleDir)\White Knuckle_Data\Managed\ALINE.dll</HintPath>

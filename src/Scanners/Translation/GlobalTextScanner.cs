@@ -22,7 +22,7 @@ namespace WKLocalizationDebugger.Scanners
         {
             if (text is null) return;
             RegisterOriginalText(
-                "GlobalTexts(Unfiltered)",
+                "GlobalTexts",
                 "From'Text'",
                 text.text
             );
@@ -32,7 +32,7 @@ namespace WKLocalizationDebugger.Scanners
         {
             if (text is null) return;
             RegisterOriginalText(
-                "GlobalTexts(Unfiltered)",
+                "GlobalTexts",
                 "From'TextMeshPro'",
                 text.text
             );
@@ -42,7 +42,7 @@ namespace WKLocalizationDebugger.Scanners
         {
             if (text is null) return;
             RegisterOriginalText(
-                "GlobalTexts(Unfiltered)",
+                "GlobalTexts",
                 "From'TextMeshProUGUI'",
                 text.text
             );

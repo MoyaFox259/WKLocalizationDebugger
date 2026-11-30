@@ -31,7 +31,7 @@ namespace WKLocalizationDebugger
         public const string PLUGIN_GUID =
             "mimimi-turret.wk-localization-debugger";
         public const string PLUGIN_NAME = "WKLocalizationDebugger";
-        public const string PLUGIN_VERSION = "0.1.0";
+        public const string PLUGIN_VERSION = "0.3.0";
 
         public static WKLibAPI WKLibAPI =
             WKLibAPI.Create(PLUGIN_NAME, PLUGIN_GUID);

@@ -6,12 +6,15 @@ namespace WKLocalizationDebugger
 {
     public static class ScannerManager
     {
-        public static List<IScanner> Scanners { get; internal set; } = [];
+        public static List<IScanner> TranslationScanners
+            { get; internal set; } = [];
+        public static List<IScanner> PreviewScanners
+            { get; internal set; } = [];
 
         public static void Initialize()
         {
             var catalog = TranslationManager.Catalog;
-            Scanners = [
+            TranslationScanners = [
                 new VanillaLocalizationScanner(catalog),
                 new GamemodeScanner(catalog),
                 new LevelScanner(catalog),
@@ -29,23 +32,9 @@ namespace WKLocalizationDebugger
                 new GlobalTextScanner(catalog),
                 new CustomLocalizationScanner(catalog)
             ];
-        }
-
-        public static void Scan<TScanner>() where TScanner : IScanner
-        {
-            if (Scanners is null || Scanners.Count == 0) return;
-            foreach (var scanner in Scanners)
-            {
-                if (scanner is TScanner)
-                {
-                    scanner.Scan();
-                }
-            }
-        }
-
-        public static void ScanAllTranslations()
-        {
-            Scan<TranslationScanner>();
+            PreviewScanners = [
+                new AudioClipScanner()
+            ];
         }
     }
 }

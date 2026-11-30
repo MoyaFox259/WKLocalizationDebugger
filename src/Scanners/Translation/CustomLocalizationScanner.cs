@@ -24,7 +24,7 @@ namespace WKLocalizationDebugger.Scanners
             ScanModule("FacilityUpgradePatch", "FacilityUpgrades");
             ScanModule("GamemodePatch", "Gamemodes");
             ScanModule("GameplayTextPatch", "GameplayTexts");
-            ScanModule("ItemDescriptionPatch", "ItemDescriptions");
+            ScanModule("ItemPatch", "Items");
             ScanModule("LocationNamePatch", "LocationNames");
             ScanModule("MainMenuPatch", "MainMenu");
             ScanModule("MotherSubtitlePatch", "MotherSubtitles");

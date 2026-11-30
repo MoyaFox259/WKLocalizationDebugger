@@ -50,9 +50,11 @@ namespace WKLocalizationDebugger.Scanners
                 "deathmessages" =>
                     ("DeathTexts", "DeathMessages"),
                 "items" =>
-                    ("ItemDescriptions", "ItemDescriptions"),
+                    ("Items", "ItemDescriptions"),
                 "mother" =>
                     ("MotherSubtitles", "MotherSubtitles"),
+                "printer" =>
+                    ("Notes", "PrinterTexts"),
                 "recordings" =>
                     ("RecordingSubtitles", "RecordingSubtitles"),
                 "roachtext" =>
@@ -62,9 +64,8 @@ namespace WKLocalizationDebugger.Scanners
                 "sound" =>
                     ("ClosedCaptionSubtitles", "ClosedCaptionSubtitles"),
                 _ =>
-                    (null, null)
+                    (id, id)
             };
-            if (groupName is null || propertyName is null) return;
             foreach (var line in lines)
             {
                 RegisterOriginalText(

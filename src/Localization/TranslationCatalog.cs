@@ -44,6 +44,17 @@ namespace WKLocalizationDebugger.Localization
             return true;
         }
 
+        public List<(string GroupPath, List<Translation> Translations)>
+            GetAllTranslations() => [..
+                from g in TranslationGroups ?? []
+                from s in g.TranslationSubgroups ?? []
+                where s.Translations != null
+                select (
+                    GroupPath: g.GroupName + "." + s.SubgroupName,
+                    Translations: s.Translations
+                )
+            ];
+
         public void RegisterOriginalText(
             string groupName,
             string subgroupName,
