@@ -1,6 +1,6 @@
 ## About
 
-This mod is a tool for datamining texts and debugging localizations for White Knuckle.  
+This mod is a text datamining and localization debugging tool for White Knuckle.  
 ![Screenshot01](Screenshot01.jpg)
 ![Screenshot02](Screenshot02.jpg)
 ![Screenshot03](Screenshot03.jpg)
@@ -20,9 +20,9 @@ This mod is a tool for datamining texts and debugging localizations for White Kn
 **Open the mod's window**:  
 > 1\. Open the mod list window by clicking the **Toggle Overlay** button located on the main menu and pause menu.  
 >
-> 2\. Search for the dropdown labeled **WKLocalizationDebugger** and click to expand it.  
+> 2\. Search for the foldout labeled **WKLocalizationDebugger** and click to expand it.  
 >
-> 3\. Click the **Open window** button in the dropdown to open the mod's window.  
+> 3\. Click the **Open window** button in the foldout to open the mod's window.  
 
 You will see a row of tab buttons at the top of the mod's window. Switch to a tab by clicking one of them:  
 
@@ -59,7 +59,7 @@ Preview scanned texts in this tab.
 > - Announcement/Recording subtitle table will play the audio clip along with the subtitle if available.  
 > - Mother subtitle table will play the subtitle if Mother is spawned.
 > - Note table will switch the text on a held note.  
-> - Document table cannot be opened when using QuietOS. A workaround is to set key binds for switching texts in the settings tab.  
+> - Document table cannot be opened when using QuietOS. A workaround is to use key binds for switching texts.  
 
 **Settings**:  
 Configure various helpful settings in this tab.  
@@ -80,21 +80,20 @@ Configure various helpful settings in this tab.
 
 ---
 
-## Credits & Special Thanks
+## Credits
 
-**mimimi_turret**: Programming, icon art  
-**sugarlessoil**: Programming, assistance, icon idea  
-**Dark Machine Games**: Developing White Knuckle. Thank you for making such an amazing game!  
-**prideunique**: Making ImuiBepInEx. A lot of the mod's UI is built with ImuiBepInEx!  
-**MonkSilly**: Developing and maintaining WKLib  
+Made by 小白手套汉化组 (White Knuckle Simplified Chinese Fan Localization Team).  
+Released by mimimi_turret on behalf of the team.  
+
+**Special Thanks to**:  
+Dark Machine Games for developing White Knuckle. Thank you for making such an amazing game!  
+prideunique for making ImuiBepInEx. A lot of the mod's UI is built with ImuiBepInEx!  
+MonkSilly for making WKLib.  
 
 ---
 
 ## Notes
 
-This mod is an **unofficial** translation debugging tool. It is not affiliated with Dark Machine Games.  
+This mod is an **unofficial** translation debugging tool. It is not affiliated with or endorsed by Dark Machine Games.  
 
 None of the code or asset of this mod is ai-generated.  
-
-~~im sorry for the readme i thought it'd be funny if its description is detailed like this lmao but i hope it does help!~~  
-
