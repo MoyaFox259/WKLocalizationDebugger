@@ -15,6 +15,7 @@ namespace WKLocalizationDebugger.Scanners
             Scan<Item_Object>(o => HandleItemObject(o));
             Scan<UT_SpawnEntityByID>(o => HandleSpawner(o));
             Scan<SpawnTable>(o => HandleSpawnTable(o));
+            Scan<ItemPrinterRecipe>(o => HandlePrinterRecipe(o));
         }
 
         public void HandleItemObject(Item_Object itemObject)
@@ -72,6 +73,31 @@ namespace WKLocalizationDebugger.Scanners
         //         HandleItemObject(itemObject);
         //     }
         // }
+
+        public void HandlePrinterRecipe(ItemPrinterRecipe printerRecipe)
+        {
+            if (printerRecipe is null) return;
+            RegisterOriginalText(
+                "Items",
+                "PrinterCardTitles",
+                printerRecipe.cardName
+            );
+            RegisterOriginalText(
+                "Items",
+                "PrinterCardSnippets",
+                printerRecipe.panelSnippet
+            );
+            RegisterOriginalText(
+                "Items",
+                "PrinterCardDescriptions",
+                printerRecipe.description
+            );
+            RegisterOriginalText(
+                "Items",
+                "PrinterCardUnlockDescriptions",
+                printerRecipe.unlockDesc
+            );
+        }
 
         public void HandleItem(Item item)
         {

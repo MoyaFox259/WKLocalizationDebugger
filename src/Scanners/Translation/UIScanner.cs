@@ -20,6 +20,9 @@ namespace WKLocalizationDebugger.Scanners
             Scan<UI_ObjectiveViewer>(o => HandleObjectiveViewer(o));
             Scan<UT_BadgeGiver>(o => HandleBadgeGiver(o));
             Scan<UT_HoverInfo>(o => HandleHoverInfo(o));
+            Scan<ENV_PopupAd_Template>(o => HandlePopupAd(o));
+            Scan<ENV_RadioStation>(o => HandleRadioStation(o));
+            Scan<Sequence_Core_Eraser>(o => HandleCoreEraserSequence(o));
             Scan<TipList>(o => HandleTipList(o));
         }
 
@@ -124,6 +127,56 @@ namespace WKLocalizationDebugger.Scanners
                 "GameplayTexts",
                 "InteractionHints",
                 hoverInfo.infoText
+            );
+        }
+
+        public void HandlePopupAd(ENV_PopupAd_Template popup)
+        {
+            if (popup is null) return;
+            RegisterOriginalText(
+                "Perks",
+                "PopupAdTitles",
+                popup.description
+            );
+        }
+
+        public void HandleRadioStation(ENV_RadioStation radioStation)
+        {
+            if (radioStation is null) return;
+            RegisterOriginalText(
+                "GameplayTexts",
+                "RadioStationNames",
+                radioStation.stationName
+            );
+            radioStation.tracks?.ForEach(i => HandleRadioTrack(i));
+        }
+
+        public void HandleRadioTrack(ENV_RadioStation.RadioTrack radioTrack)
+        {
+            if (radioTrack is null || !radioTrack.showTrackName) return;
+            RegisterOriginalText(
+                "GameplayTexts",
+                "RadioTrackNames",
+                radioTrack.trackName
+            );
+        }
+
+        public void HandleCoreEraserSequence(Sequence_Core_Eraser sequence)
+        {
+            if (sequence is null) return;
+            sequence.progressEvents
+                ?.ForEach(i => HandleCoreEraserSequenceEvent(i));
+        }
+
+        public void HandleCoreEraserSequenceEvent(
+            Sequence_Core_Eraser.ProgressEvent sequenceEvent
+        )
+        {
+            if (sequenceEvent is null) return;
+            RegisterOriginalText(
+                "GameplayTexts",
+                "CoreEraserSequenceTexts",
+                sequenceEvent.screenText
             );
         }
 

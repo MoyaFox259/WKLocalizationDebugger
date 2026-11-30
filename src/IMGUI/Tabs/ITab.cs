@@ -7,6 +7,10 @@ namespace WKLocalizationDebugger.IMGUI.Tabs
     {
         public string TabName { get; set; }
 
+        public void Update()
+        {
+        }
+
         public void Draw(ImGui gui)
         {
         }

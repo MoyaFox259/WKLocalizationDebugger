@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using BepInEx;
 using BepInEx.Bootstrap;
+using HarmonyLib;
 
 namespace WKLocalizationDebugger
 {
@@ -9,6 +10,9 @@ namespace WKLocalizationDebugger
     {
         public const string PLUGIN_GUID =
             "mimimi-turret.wk-localization-loader";
+        public const BindingFlags MEMBER_FLAGS = BindingFlags.Public
+            | BindingFlags.Static
+            | BindingFlags.FlattenHierarchy;
         public static Assembly PluginAssembly;
 
         public static bool TryGetAssembly(out Assembly assembly)
@@ -19,17 +23,18 @@ namespace WKLocalizationDebugger
                 return true;
             }
             if (
-                !Chainloader.PluginInfos.TryGetValue(
+                Chainloader.PluginInfos.TryGetValue(
                     PLUGIN_GUID,
                     out PluginInfo pluginInfo
                 )
             )
             {
-                assembly = null;
-                return false;
+                assembly = pluginInfo?.Instance?.GetType()?.Assembly;
+                PluginAssembly = assembly;
+                return assembly != null;
             }
-            assembly = pluginInfo?.Instance?.GetType()?.Assembly;
-            return assembly != null;
+            assembly = null;
+            return false;
         }
 
         public static bool TryGetModuleClass(
@@ -48,23 +53,70 @@ namespace WKLocalizationDebugger
             return moduleClass != null;
         }
 
-        public static void ToggleModule(string moduleName)
+        public static bool TryGetModuleClassField(
+            string moduleName,
+            string fieldName,
+            out FieldInfo fieldInfo
+        )
         {
+            fieldInfo = null;
             if (TryGetModuleClass(moduleName, out Type moduleClass))
             {
-                var fieldFlags = BindingFlags.Public
-                    | BindingFlags.Static
-                    | BindingFlags.FlattenHierarchy;
-                var isEnabledField =
-                    moduleClass.GetField("IsEnabled", fieldFlags);
-                if (
-                    isEnabledField != null
-                    && isEnabledField.FieldType == typeof(bool)
-                )
+                fieldInfo = moduleClass.GetField(fieldName, MEMBER_FLAGS);
+            }
+            return fieldInfo != null;
+        }
+
+        public static void EnableModule(string moduleName)
+        {
+            if (!TryGetModuleClass(moduleName, out Type moduleClass)) return;
+            var isEnabledField = moduleClass
+                .GetField("IsEnabled", MEMBER_FLAGS);
+            if (isEnabledField?.FieldType == typeof(bool))
+            {
+                isEnabledField.SetValue(null, true);
+                ApplyPatch(moduleClass);
+            }
+        }
+
+        public static void ApplyPatch(Type moduleClass)
+        {
+            if (moduleClass is null) return;
+            var isPatchedField = moduleClass
+                .GetField("IsPatched", MEMBER_FLAGS);
+            if (
+                isPatchedField?.FieldType == typeof(bool)
+                && !(bool)isPatchedField.GetValue(null)
+            )
+            {
+                if (moduleClass.GetCustomAttribute<HarmonyPatch>() != null)
                 {
-                    var isEnabled = (bool)isEnabledField.GetValue(null);
-                    isEnabledField.SetValue(null, !isEnabled);
+                    var harmony = new Harmony(PLUGIN_GUID);
+                    harmony.CreateClassProcessor(moduleClass).Patch();
+                    isPatchedField.SetValue(null, true);
                 }
+                var patchScriptableObjectsMethod = moduleClass
+                    .GetMethod("PatchScriptableObjects", MEMBER_FLAGS);
+                if (patchScriptableObjectsMethod != null)
+                {
+                    patchScriptableObjectsMethod.Invoke(null, null);
+                    isPatchedField.SetValue(null, true);
+                }
+            }
+        }
+
+        public static void DisableModule(string moduleName)
+        {
+            if (
+                TryGetModuleClassField(
+                    moduleName,
+                    "IsEnabled",
+                    out FieldInfo isEnabledField
+                )
+                && isEnabledField?.FieldType == typeof(bool)
+            )
+            {
+                isEnabledField.SetValue(null, false);
             }
         }
     }
