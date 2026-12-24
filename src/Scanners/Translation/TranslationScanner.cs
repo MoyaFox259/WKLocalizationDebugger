@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using WKLocalizationDebugger.Localization;
 
 namespace WKLocalizationDebugger.Scanners
@@ -10,6 +11,23 @@ namespace WKLocalizationDebugger.Scanners
         public TranslationScanner(TranslationCatalog catalog)
         {
             Catalog = catalog;
+        }
+
+        public virtual void RegisterOriginalTexts(
+            string groupName,
+            string subgroupName,
+            List<string> originalTexts
+        )
+        {
+            if (originalTexts is null || originalTexts.Count == 0) return;
+            foreach (var originalText in originalTexts)
+            {
+                RegisterOriginalText(
+                    groupName,
+                    subgroupName,
+                    originalText
+                );
+            }
         }
 
         public virtual void RegisterOriginalText(

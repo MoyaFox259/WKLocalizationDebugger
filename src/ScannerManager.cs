@@ -25,9 +25,9 @@ namespace WKLocalizationDebugger
                 new ProgressionUnlockScanner(catalog),
                 new AchievementScanner(catalog),
                 new ObjectiveScanner(catalog),
+                new SessionEventScanner(catalog),
                 new ItemScanner(catalog),
                 new QuietOSScanner(catalog),
-                new TextScrawlScanner(catalog),
                 new UIScanner(catalog),
                 new GlobalTextScanner(catalog),
                 new CustomLocalizationScanner(catalog)

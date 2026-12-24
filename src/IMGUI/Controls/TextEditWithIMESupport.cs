@@ -15,8 +15,7 @@ namespace WKLocalizationDebugger.IMGUI.Controls
             string placeholder
         )
         {
-            var isChanged = false;
-            isChanged = gui.TextEdit(ref text, hint: placeholder);
+            var isChanged = gui.TextEdit(ref text, hint: placeholder);
             if (gui.IsControlHovered(gui.LastControl) || isChanged)
             {
                 UpdateIME();

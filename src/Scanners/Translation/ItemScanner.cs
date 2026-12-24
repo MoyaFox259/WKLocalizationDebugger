@@ -15,7 +15,7 @@ namespace WKLocalizationDebugger.Scanners
             Scan<Item_Object>(o => HandleItemObject(o));
             Scan<UT_SpawnEntityByID>(o => HandleSpawner(o));
             Scan<SpawnTable>(o => HandleSpawnTable(o));
-            Scan<ItemPrinterRecipe>(o => HandlePrinterRecipe(o));
+            // Scan<HandItem>(o => HandleHandItem(o));
         }
 
         public void HandleItemObject(Item_Object itemObject)
@@ -74,36 +74,18 @@ namespace WKLocalizationDebugger.Scanners
         //     }
         // }
 
-        public void HandlePrinterRecipe(ItemPrinterRecipe printerRecipe)
-        {
-            if (printerRecipe is null) return;
-            RegisterOriginalText(
-                "Items",
-                "PrinterCardTitles",
-                printerRecipe.cardName
-            );
-            RegisterOriginalText(
-                "Items",
-                "PrinterCardSnippets",
-                printerRecipe.panelSnippet
-            );
-            RegisterOriginalText(
-                "Items",
-                "PrinterCardDescriptions",
-                printerRecipe.description
-            );
-            RegisterOriginalText(
-                "Items",
-                "PrinterCardUnlockDescriptions",
-                printerRecipe.unlockDesc
-            );
-        }
+        // public void HandleHandItem(HandItem handItem)
+        // {
+        //     if (handItem is null) return;
+        //     handItem.simpleUseModules?.ForEach(i => HandleSimpleModule(i));
+        // }
 
         public void HandleItem(Item item)
         {
             if (item is null) return;
             HandleItemDataStrings(item.data);
             item.dataModules?.ForEach(i => HandleItemDataModule(i));
+            // item.executionModules?.ForEach(i => HandleItemExecutionModule(i));
         }
 
         public void HandleItemDataStrings(List<string> dataStrings)
@@ -151,20 +133,40 @@ namespace WKLocalizationDebugger.Scanners
             );
         }
 
-        public void HandleItemDataModule(Item_Data dataModule)
+        public void HandleItemDataModule(Item_Data itemDataModule)
         {
-            if (dataModule is Item_Data_Text_Single st)
+            if (itemDataModule is Item_Data_Text_Single st)
             {
                 RegisterOriginalText("Notes", "NoteTexts", st.text);
                 return;
             }
-            if (dataModule is Item_Data_Text_Random rt)
+            if (itemDataModule is Item_Data_Text_Random rt)
             {
-                rt.strings?.ForEach(
-                    i => RegisterOriginalText("Notes", "NoteTexts", i)
-                );
+                RegisterOriginalTexts("Notes", "NoteTexts", rt.strings);
             }
         }
+
+        // public void HandleItemExecutionModule(
+        //     ItemExecutionModule itemExecutionModule
+        // )
+        // {
+        //     if (itemExecutionModule is ItemExecutionModule_SimpleModule sm)
+        //     {
+        //         HandleSimpleModule(sm.module);
+        //     }
+        // }
+
+        // public void HandleSimpleModule(SimpleModule simpleModule)
+        // {
+        //     if (simpleModule is SimpleModule_PlayHeaderText ts)
+        //     {
+        //         RegisterOriginalText(
+        //             "TextScrawls",
+        //             "ScrawlTextTemplates",
+        //             ts.playScrawl
+        //         );
+        //     }
+        // }
     }
 }
 

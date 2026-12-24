@@ -14,14 +14,19 @@ namespace WKLocalizationDebugger.Scanners
             Scan<UI_Page>(o => HandlePage(o));
             Scan<OS_Tooltip>(o => HandleTooltip(o));
             HandleColorSettingsSet(SettingsManager.GetColorSettingsSet());
+            Scan<UI_GamemodeTab>(o => HandleGamemodeTab(o));
             Scan<UI_GamemodeText>(o => HandleGamemodeText(o));
             Scan<UT_StatText>(o => HandleStatText(o));
             Scan<UT_RoachTextCounter>(o => HandleRoachTextCounter(o));
             Scan<UI_ObjectiveViewer>(o => HandleObjectiveViewer(o));
             Scan<UT_BadgeGiver>(o => HandleBadgeGiver(o));
             Scan<UT_HoverInfo>(o => HandleHoverInfo(o));
+            Scan<UT_ScrawlEffect>(o => HandleScrawlEffect(o));
+            // Scan<UT_EventZone>(o => HandleEventZone(o));
+            Scan<DEN_EngravedDoor>(o => HandleEngravedDoor(o));
             Scan<ENV_PopupAd_Template>(o => HandlePopupAd(o));
             Scan<ENV_RadioStation>(o => HandleRadioStation(o));
+            Scan<ItemPrinterRecipe>(o => HandlePrinterRecipe(o));
             Scan<Sequence_Core_Eraser>(o => HandleCoreEraserSequence(o));
             Scan<TipList>(o => HandleTipList(o));
         }
@@ -60,6 +65,30 @@ namespace WKLocalizationDebugger.Scanners
                 "MainMenu",
                 "ShimmerColorTitles",
                 colorSetting.title
+            );
+        }
+
+        public void HandleGamemodeTab(UI_GamemodeTab gamemodeTab)
+        {
+            if (gamemodeTab is null) return;
+            RegisterOriginalText(
+                "Gamemodes",
+                "GamemodeTabNames",
+                gamemodeTab.tabName
+            );
+            gamemodeTab.gamemodeLayoutGroups
+                ?.ForEach(i => HandleGamemodeSection(i));
+        }
+
+        public void HandleGamemodeSection(
+            UI_GamemodeTab.GamemodeLayoutGroup gamemodeSection
+        )
+        {
+            if (gamemodeSection is null) return;
+            RegisterOriginalText(
+                "Gamemodes",
+                "GamemodeSectionTitles",
+                gamemodeSection.headerText
             );
         }
 
@@ -130,6 +159,46 @@ namespace WKLocalizationDebugger.Scanners
             );
         }
 
+        public void HandleScrawlEffect(UT_ScrawlEffect scrawlEffect)
+        {
+            if (scrawlEffect is null) return;
+            RegisterOriginalText(
+                "TextScrawls",
+                "ScrawlTextTemplates",
+                scrawlEffect.playScrawl
+            );
+        }
+
+        public void HandleEngravedDoor(DEN_EngravedDoor engravedDoor)
+        {
+            if (engravedDoor is null) return;
+            var randomTexts = engravedDoor.headerStrings;
+            if (randomTexts is null || randomTexts.Count == 0) return;
+            foreach (var randomText in randomTexts)
+            {
+                RegisterOriginalText(
+                    "TextScrawls",
+                    "ScrawlTextTemplates",
+                    "<color=red>" + randomText + "</color>"
+                );
+            }
+        }
+
+        // public void HandleEventZone(UT_EventZone eventZone)
+        // {
+        //     if (eventZone is null) return;
+        //     RegisterOriginalText(
+        //         "TextScrawls",
+        //         "ScrawlTextTemplates",
+        //         eventZone.enterScrawl
+        //     );
+        //     RegisterOriginalText(
+        //         "TextScrawls",
+        //         "ScrawlTextTemplates",
+        //         eventZone.exitScrawl
+        //     );
+        // }
+
         public void HandlePopupAd(ENV_PopupAd_Template popup)
         {
             if (popup is null) return;
@@ -161,6 +230,31 @@ namespace WKLocalizationDebugger.Scanners
             );
         }
 
+        public void HandlePrinterRecipe(ItemPrinterRecipe printerRecipe)
+        {
+            if (printerRecipe is null) return;
+            RegisterOriginalText(
+                "Items",
+                "PrinterCardTitles",
+                printerRecipe.cardName
+            );
+            RegisterOriginalText(
+                "Items",
+                "PrinterCardSnippets",
+                printerRecipe.panelSnippet
+            );
+            RegisterOriginalText(
+                "Items",
+                "PrinterCardDescriptions",
+                printerRecipe.description
+            );
+            RegisterOriginalText(
+                "Items",
+                "PrinterCardUnlockDescriptions",
+                printerRecipe.unlockDesc
+            );
+        }
+
         public void HandleCoreEraserSequence(Sequence_Core_Eraser sequence)
         {
             if (sequence is null) return;
@@ -183,9 +277,7 @@ namespace WKLocalizationDebugger.Scanners
         public void HandleTipList(TipList tipList)
         {
             if (tipList is null) return;
-            tipList.tips?.ForEach(
-                i => RegisterOriginalText("DeathTexts", "DeathTips", i)
-            );
+            RegisterOriginalTexts("DeathTexts", "DeathTips", tipList.tips);
         }
     }
 }

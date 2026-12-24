@@ -43,7 +43,7 @@ namespace WKLocalizationDebugger.Scanners
         )
         {
             if (id is null || lines is null || lines.Count == 0) return;
-            var (groupName, propertyName) = id switch
+            var (groupName, subgroupName) = id switch
             {
                 "announcements" =>
                     ("AnnouncementSubtitles", "AnnouncementSubtitles"),
@@ -70,7 +70,7 @@ namespace WKLocalizationDebugger.Scanners
             {
                 RegisterOriginalText(
                     groupName,
-                    propertyName,
+                    subgroupName,
                     line.Key,
                     line.Value
                 );

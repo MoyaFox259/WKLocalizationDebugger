@@ -11,15 +11,7 @@ namespace WKLocalizationDebugger.Scanners
 
         public override void Scan()
         {
-            Scan<AchievementCollection>(o => HandleAchievementCollection(o));
-        }
-
-        public void HandleAchievementCollection(
-            AchievementCollection achievementCollection
-        )
-        {
-            if (achievementCollection is null) return;
-            achievementCollection.achievements
+            CL_AchievementManager.instance?.achievements
                 ?.ForEach(i => HandleAchievement(i));
         }
 

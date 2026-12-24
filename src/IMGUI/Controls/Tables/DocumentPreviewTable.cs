@@ -14,30 +14,21 @@ namespace WKLocalizationDebugger.IMGUI.Controls
         {
         }
 
-        public override void OnCellSelected(int index, int column)
+        public override void Preview(Translation translation, int column)
         {
-            if (column == 1)
-            {
-                WKLocalizationLoaderWrapper.EnableModule("FontAssetPatch");
-            }
+            if (translation is null) return;
             var reader = UnityEngine.Object
                 .FindAnyObjectByType<App_DocumentReader>();
-            if (
-                reader != null
-                && TryGetEntry(index, out Translation translation)
-                && translation?.Key != null
-            )
+            if (reader is null) return;
+            var text = column switch
             {
-                var text = column switch
-                {
-                    0 =>
-                        translation.OriginalText ?? translation.TranslatedText,
-                    1 =>
-                        translation.TranslatedText ?? translation.OriginalText,
-                    _ => null
-                };
-                SetDocument(reader, text);
-            }
+                0 =>
+                    translation.OriginalText ?? translation.TranslatedText,
+                1 =>
+                    translation.TranslatedText ?? translation.OriginalText,
+                _ => null
+            };
+            SetDocument(reader, text);
         }
 
         public void SetDocument(App_DocumentReader reader, string text)

@@ -17,20 +17,9 @@ namespace WKLocalizationDebugger.IMGUI.Controls
             SubtitleModuleName = subtitleModuleName;
         }
 
-        public override void OnCellSelected(int index, int column)
+        public override void Preview(Translation translation, int column)
         {
-            if (column == 0)
-            {
-                DisableModule();
-            }
-            else if (column == 1)
-            {
-                EnableModule();
-            }
-            if (
-                TryGetEntry(index, out Translation translation)
-                && translation?.Key != null
-            )
+            if (translation?.Key != null)
             {
                 try
                 {
@@ -44,14 +33,14 @@ namespace WKLocalizationDebugger.IMGUI.Controls
             }
         }
 
-        public void EnableModule()
+        public override void DisableTranslation() =>
+            WKLocalizationLoaderWrapper.DisableModule(SubtitleModuleName);
+
+        public override void EnableTranslation()
         {
-            WKLocalizationLoaderWrapper.EnableModule("FontAssetPatch");
+            base.EnableTranslation();
             WKLocalizationLoaderWrapper.EnableModule(SubtitleModuleName);
         }
-
-        public void DisableModule() =>
-            WKLocalizationLoaderWrapper.DisableModule(SubtitleModuleName);
     }
 }
 

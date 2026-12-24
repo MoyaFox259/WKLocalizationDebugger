@@ -33,19 +33,10 @@ namespace WKLocalizationDebugger.IMGUI.Controls
             TimingFieldName = timingFieldName;
         }
 
-        public override void OnCellSelected(int index, int column)
+        public override void Preview(Translation translation, int column)
         {
-            if (column == 0)
-            {
-                DisableModule();
-            }
-            else if (column == 1)
-            {
-                EnableModule();
-            }
             if (
-                TryGetEntry(index, out Translation translation)
-                && translation?.Key != null
+                translation?.Key != null
                 && AudioClipScanner.TryGetAudioClip(
                     translation.Key,
                     out AudioClip announcementClip
@@ -57,17 +48,17 @@ namespace WKLocalizationDebugger.IMGUI.Controls
             }
         }
 
-        public void EnableModule()
-        {
-            WKLocalizationLoaderWrapper.EnableModule("FontAssetPatch");
-            WKLocalizationLoaderWrapper.EnableModule(SubtitleModuleName);
-            WKLocalizationLoaderWrapper.EnableModule(TimingModuleName);
-        }
-
-        public void DisableModule()
+        public override void DisableTranslation()
         {
             WKLocalizationLoaderWrapper.DisableModule(SubtitleModuleName);
             WKLocalizationLoaderWrapper.DisableModule(TimingModuleName);
+        }
+
+        public override void EnableTranslation()
+        {
+            base.EnableTranslation();
+            WKLocalizationLoaderWrapper.EnableModule(SubtitleModuleName);
+            WKLocalizationLoaderWrapper.EnableModule(TimingModuleName);
         }
 
         public override List<(string Text, Color32 Color)>
