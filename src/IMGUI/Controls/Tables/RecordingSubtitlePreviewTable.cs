@@ -24,19 +24,10 @@ namespace WKLocalizationDebugger.IMGUI.Controls
         {
         }
 
-        public override void OnCellSelected(int index, int column)
+        public override void Preview(Translation translation, int column)
         {
-            if (column == 0)
-            {
-                DisableModule();
-            }
-            else if (column == 1)
-            {
-                EnableModule();
-            }
             if (
-                TryGetEntry(index, out Translation translation)
-                && translation?.Key != null
+                translation?.Key != null
                 && AudioClipScanner.TryGetRadioClip(
                     translation.Key,
                     out AudioClip radioClip

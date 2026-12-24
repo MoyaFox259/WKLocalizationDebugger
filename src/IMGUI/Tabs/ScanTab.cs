@@ -69,9 +69,9 @@ namespace WKLocalizationDebugger.IMGUI.Tabs
             ProgressionUnlockScanner ul => "Progression Unlocks",
             AchievementScanner ac => "Achievements",
             ObjectiveScanner ob => "Objectives",
+            SessionEventScanner se => "Session Events",
             ItemScanner it => "Items",
             QuietOSScanner os => "QuietOS",
-            TextScrawlScanner ts => "Text Scrawls",
             UIScanner ui => "UI",
             GlobalTextScanner gt => "Global Texts",
             CustomLocalizationScanner cl =>

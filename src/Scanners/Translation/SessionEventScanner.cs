@@ -3,60 +3,17 @@ using WKLocalizationDebugger.Localization;
 
 namespace WKLocalizationDebugger.Scanners
 {
-    public class TextScrawlScanner : TranslationScanner
+    public class SessionEventScanner : TranslationScanner
     {
-        public TextScrawlScanner(TranslationCatalog catalog) : base(catalog)
+        public SessionEventScanner(TranslationCatalog catalog) : base(catalog)
         {
         }
 
         public override void Scan()
         {
-            Scan<UT_ScrawlEffect>(o => HandleScrawlEffect(o));
-            Scan<DEN_EngravedDoor>(o => HandleEngravedDoor(o));
-            // Scan<UT_EventZone>(o => HandleEventZone(o));
             var database = GetFullAssetDatabase();
             database?.sessionEvents?.ForEach(i => HandleSessionEvent(i));
         }
-
-        public void HandleScrawlEffect(UT_ScrawlEffect scrawlEffect)
-        {
-            if (scrawlEffect is null) return;
-            RegisterOriginalText(
-                "TextScrawls",
-                "ScrawlTextTemplates",
-                scrawlEffect.playScrawl
-            );
-        }
-
-        public void HandleEngravedDoor(DEN_EngravedDoor engravedDoor)
-        {
-            if (engravedDoor is null) return;
-            var randomTexts = engravedDoor.headerStrings;
-            if (randomTexts is null || randomTexts.Count == 0) return;
-            foreach (var randomText in randomTexts)
-            {
-                RegisterOriginalText(
-                    "TextScrawls",
-                    "ScrawlTextTemplates",
-                    "<color=red>" + randomText + "</color>"
-                );
-            }
-        }
-
-        // public void HandleEventZone(UT_EventZone eventZone)
-        // {
-        //     if (eventZone is null) return;
-        //     RegisterOriginalText(
-        //         "TextScrawls",
-        //         "ScrawlTextTemplates",
-        //         eventZone.enterScrawl
-        //     );
-        //     RegisterOriginalText(
-        //         "TextScrawls",
-        //         "ScrawlTextTemplates",
-        //         eventZone.exitScrawl
-        //     );
-        // }
 
         public void HandleSessionEvent(SessionEvent sessionEvent)
         {
@@ -79,18 +36,31 @@ namespace WKLocalizationDebugger.Scanners
                     );
                     return;
                 }
-                var randomTexts = te.lines;
-                if (randomTexts is null || randomTexts.Count == 0) return;
-                foreach (var randomText in randomTexts)
-                {
-                    RegisterOriginalText(
-                        "TextScrawls",
-                        "ScrawlTextTemplates",
-                        randomText
-                    );
-                }
+                RegisterOriginalTexts(
+                    "TextScrawls",
+                    "ScrawlTextTemplates",
+                    te.lines
+                );
                 return;
             }
+            if (sessionEventModule is SessionEventModule_PrintToConsole pc)
+            {
+                RegisterOriginalTexts(
+                    "CommandConsole",
+                    "LogMessageTemplates",
+                    pc.consoleMessages
+                );
+                return;
+            }
+            // if (sessionEventModule is SessionEventModule_PsychicMessage pm)
+            // {
+            //     RegisterOriginalTexts(
+            //         "MotherSubtitles",
+            //         "MotherSubtitles",
+            //         pm.text
+            //     );
+            //     return;
+            // }
             if (sessionEventModule is SessionEventModule_ModuleSequencer ms)
             {
                 ms.sequenceEvents
@@ -111,7 +81,6 @@ namespace WKLocalizationDebugger.Scanners
             )
             {
                 cc.modulesOnCheck?.ForEach(i => HandleSessionEventModule(i));
-                return;
             }
         }
 

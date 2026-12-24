@@ -33,20 +33,20 @@ namespace WKLocalizationDebugger.Scanners
                 "PerkFlavorTexts",
                 perk.flavorText
             );
-            perk.modules?.ForEach(i => HandlePerkModule(i));
+            // perk.modules?.ForEach(i => HandlePerkModule(i));
         }
 
-        public void HandlePerkModule(PerkModule perkModule)
-        {
-            if (perkModule is PerkModule_MassProximityEffect mp)
-            {
-                RegisterOriginalText(
-                    "TextScrawls",
-                    "ScrawlTextTemplates",
-                    mp.enterProximityText
-                );
-            }
-        }
+        // public void HandlePerkModule(PerkModule perkModule)
+        // {
+        //     if (perkModule is PerkModule_MassProximityEffect mp)
+        //     {
+        //         RegisterOriginalText(
+        //             "TextScrawls",
+        //             "ScrawlTextTemplates",
+        //             mp.enterProximityText
+        //         );
+        //     }
+        // }
     }
 }
 

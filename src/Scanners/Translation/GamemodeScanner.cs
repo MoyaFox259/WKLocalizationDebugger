@@ -24,7 +24,7 @@ namespace WKLocalizationDebugger.Scanners
                 : gamemodeName;
             RegisterOriginalText(
                 "Gamemodes",
-                "CapsuleNames",
+                "GamemodeCapsuleNames",
                 gamemodeName,
                 capsuleName
             );

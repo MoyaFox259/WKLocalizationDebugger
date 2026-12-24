@@ -13,7 +13,7 @@ namespace WKLocalizationDebugger.IMGUI.Controls
         public string SearchStringPlaceholder;
         public string SearchString;
         public string LastSearchString;
-        public bool IsFiltered;
+        public bool SkipSearching;
         public int ColumnCount;
         public int SelectedIndex;
         public int SelectedColumn;
@@ -63,30 +63,38 @@ namespace WKLocalizationDebugger.IMGUI.Controls
             if (Source is null || Source.Count == 0)
             {
                 FilteredIndexes = [];
-                IsFiltered = false;
+                SkipSearching = true;
                 return;
             }
-            var skipSearching = string.IsNullOrWhiteSpace(LastSearchString);
+            SkipSearching = string.IsNullOrWhiteSpace(LastSearchString);
             var filteredIndexes = new List<int>();
             for (var index = 0; index < Source.Count; index++)
             {
-                for (var column = 0; column < ColumnCount; column++)
+                if (SkipSearching || IsIndexMatchingSearch(index))
                 {
-                    if (skipSearching)
-                    {
-                        filteredIndexes.Add(index);
-                        break;
-                    }
-                    var text = GetCellColoredText(index, column).Text ?? "";
-                    if (text.ToLower().Contains(LastSearchString))
-                    {
-                        filteredIndexes.Add(index);
-                        break;
-                    }
+                    filteredIndexes.Add(index);
                 }
             }
             FilteredIndexes = filteredIndexes;
-            IsFiltered = !skipSearching;
+        }
+
+        public virtual bool IsIndexMatchingSearch(int index)
+        {
+            for (var column = 0; column < ColumnCount; column++)
+            {
+                var text = GetCellColoredText(index, column).Text;
+                if (
+                    text != null
+                    && text.Contains(
+                        LastSearchString,
+                        StringComparison.OrdinalIgnoreCase
+                    )
+                )
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         public virtual bool TryGetEntry(int index, out TEntry entry)
@@ -111,7 +119,7 @@ namespace WKLocalizationDebugger.IMGUI.Controls
         {
             var totalCount = Source?.Count ?? 0;
             var totalText = $"Entry count: {totalCount}";
-            if (IsFiltered)
+            if (!SkipSearching)
             {
                 var matchCount = FilteredIndexes?.Count ?? 0;
                 totalText += $", Match count: {matchCount}";

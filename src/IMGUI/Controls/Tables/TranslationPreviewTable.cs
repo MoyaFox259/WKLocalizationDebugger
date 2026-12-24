@@ -28,51 +28,30 @@ namespace WKLocalizationDebugger.IMGUI.Controls
             SelectedColumn = 0;
         }
 
-        public override void UpdateFilteredIndexes()
+        public override bool IsIndexMatchingSearch(int index)
         {
-            if (Source is null || Source.Count == 0)
+            if (
+                TryGetEntry(index, out Translation translation)
+                && translation != null
+            )
             {
-                FilteredIndexes = [];
-                IsFiltered = false;
-                return;
-            }
-            var skipSearching = string.IsNullOrWhiteSpace(LastSearchString);
-            var filteredIndexes = new List<int>();
-            for (var index = 0; index < Source.Count; index++)
-            {
-                for (var column = 0; column < ColumnCount; column++)
+                var texts = new List<string>()
                 {
-                    if (skipSearching)
-                    {
-                        filteredIndexes.Add(index);
-                        break;
-                    }
-                    if (
-                        TryGetEntry(index, out Translation translation)
-                        && translation != null
-                    )
-                    {
-                        var texts = new List<string>();
-                        texts.Add(translation.Key);
-                        texts.Add(translation.OriginalText);
-                        texts.Add(translation.TranslatedText);
-                        if (
-                            texts.Any(
-                                t => (
-                                    t != null
-                                    && t.ToLower().Contains(LastSearchString)
-                                )
-                            )
+                    translation.Key,
+                    translation.OriginalText,
+                    translation.TranslatedText
+                };
+                return texts.Any(
+                    t => (
+                        t != null
+                        && t.Contains(
+                            LastSearchString,
+                            StringComparison.OrdinalIgnoreCase
                         )
-                        {
-                            filteredIndexes.Add(index);
-                            break;
-                        }
-                    }
-                }
+                    )
+                );
             }
-            FilteredIndexes = filteredIndexes;
-            IsFiltered = !skipSearching;
+            return false;
         }
 
         public override void DrawInfo(ImGui gui)
@@ -109,6 +88,38 @@ namespace WKLocalizationDebugger.IMGUI.Controls
 
         public void ToggleTranslation() =>
             SelectCell(SelectedIndex, SelectedColumn < 1 ? 1 : 0);
+
+        public override void OnCellSelected(int index, int column)
+        {
+            switch (column)
+            {
+                case 0:
+                    DisableTranslation();
+                    break;
+                case 1:
+                    EnableTranslation();
+                    break;
+                default:
+                    break;
+            }
+            if (TryGetEntry(index, out Translation translation))
+            {
+                Preview(translation, column);
+            }
+        }
+
+        public virtual void DisableTranslation()
+        {
+        }
+
+        public virtual void EnableTranslation()
+        {
+            WKLocalizationLoaderWrapper.EnableModule("FontAssetPatch");
+        }
+
+        public virtual void Preview(Translation translation, int column)
+        {
+        }
 
         public override (string Text, Color32 Color) GetCellColoredText(
             int index,

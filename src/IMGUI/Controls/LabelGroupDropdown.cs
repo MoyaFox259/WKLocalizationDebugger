@@ -106,8 +106,14 @@ namespace WKLocalizationDebugger.IMGUI.Controls
                         labelIndexes.Add(labelIndex);
                         continue;
                     }
-                    var label = labels[labelIndex] ?? "";
-                    if (label.ToLower().Contains(LastSearchString))
+                    var label = labels[labelIndex];
+                    if (
+                        label != null
+                        && label.Contains(
+                            LastSearchString,
+                            StringComparison.OrdinalIgnoreCase
+                        )
+                    )
                     {
                         labelIndexes.Add(labelIndex);
                     }
@@ -115,7 +121,6 @@ namespace WKLocalizationDebugger.IMGUI.Controls
                 filteredIndexes.Add((groupIndex, labelIndexes));
             }
             FilteredIndexes = filteredIndexes;
-            return;
         }
 
         public virtual bool TryGetGroup(

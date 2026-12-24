@@ -12,25 +12,40 @@ namespace WKLocalizationDebugger.Scanners
 
         public override void Scan()
         {
-            Scan<ProgressionUnlock>(o => HandleProgressionUnlock(o));
+            CL_ProgressionManager
+                .GetUnlockList()
+                ?.ForEach(i => HandleProgressionUnlock(i));
         }
 
         public void HandleProgressionUnlock(ProgressionUnlock unlock)
         {
             if (unlock is null) return;
+            if (!unlock.showDetailsIfLocked)
+            {
+                RegisterOriginalText(
+                    "ProgressionUnlocks",
+                    "LogbookLockedTitles",
+                    unlock.isLockedDesc
+                );
+            }
             RegisterOriginalText(
                 "ProgressionUnlocks",
-                "LogbookUnlockTitles",
+                "LogbookUnlockedTitles",
                 unlock.unlockLogDescription
             );
             RegisterOriginalText(
                 "ProgressionUnlocks",
-                "UnlockTitles",
+                "LogbookUnlockedDescriptions",
+                unlock.isUnlockedDesc
+            );
+            RegisterOriginalText(
+                "ProgressionUnlocks",
+                "UnlockPopupTitles",
                 unlock.unlockTitle
             );
             RegisterOriginalText(
                 "ProgressionUnlocks",
-                "UnlockDescriptions",
+                "UnlockPopupDescriptions",
                 unlock.unlockDescription
             );
             RegisterOriginalText(

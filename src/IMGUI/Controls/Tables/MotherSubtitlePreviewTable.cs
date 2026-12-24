@@ -17,38 +17,25 @@ namespace WKLocalizationDebugger.IMGUI.Controls
             SubtitleModuleName = subtitleModuleName;
         }
 
-        public override void OnCellSelected(int index, int column)
+        public override void Preview(Translation translation, int column)
         {
-            if (column == 0)
-            {
-                DisableModule();
-            }
-            else if (column == 1)
-            {
-                EnableModule();
-            }
+            if (translation?.Key is null) return;
             var subtitleHud = UnityEngine.Object
                 .FindAnyObjectByType<HUD_CustomElement_PsychicCommunication>();
-            if (
-                subtitleHud != null
-                && TryGetEntry(index, out Translation translation)
-                && translation?.Key != null
-            )
-            {
-                var subtitle = CL_LocalizationManager
-                    .GetLocalization("mother", translation.Key);
-                subtitleHud.PlaySubtitle(subtitle);
-            }
+            if (subtitleHud is null) return;
+            var subtitle = CL_LocalizationManager
+                .GetLocalization("mother", translation.Key);
+            subtitleHud.PlaySubtitle(subtitle);
         }
 
-        public void EnableModule()
+        public override void DisableTranslation() =>
+            WKLocalizationLoaderWrapper.DisableModule(SubtitleModuleName);
+
+        public override void EnableTranslation()
         {
-            WKLocalizationLoaderWrapper.EnableModule("FontAssetPatch");
+            base.EnableTranslation();
             WKLocalizationLoaderWrapper.EnableModule(SubtitleModuleName);
         }
-
-        public void DisableModule() =>
-            WKLocalizationLoaderWrapper.DisableModule(SubtitleModuleName);
     }
 }
 

@@ -36,6 +36,11 @@ namespace WKLocalizationDebugger.Scanners
             if (cosmeticInfo is null) return;
             RegisterOriginalText(
                 "Cosmetics",
+                "CosmeticNames",
+                cosmeticInfo.cosmeticName
+            );
+            RegisterOriginalText(
+                "Cosmetics",
                 "CosmeticDescriptions",
                 cosmeticInfo.description
             );
