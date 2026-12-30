@@ -66,63 +66,82 @@ namespace WKLocalizationDebugger.Scanners
         }
 
         public void HandleStaticField(
-            FieldInfo fieldInfo,
+            FieldInfo field,
             string groupName
         )
         {
-            if (fieldInfo is null) return;
+            if (field is null) return;
             var jsonIgnoreAttribute =
-                fieldInfo.GetCustomAttribute<JsonIgnoreAttribute>();
+                field.GetCustomAttribute<JsonIgnoreAttribute>();
             if (jsonIgnoreAttribute != null) return;
             var jsonPropertyAttribute =
-                fieldInfo.GetCustomAttribute<JsonPropertyAttribute>();
+                field.GetCustomAttribute<JsonPropertyAttribute>();
             if (jsonPropertyAttribute is null) return;
-            if (fieldInfo.FieldType == typeof(string))
+            var subgroupName = field.Name;
+            var fieldType = field.FieldType;
+            if (fieldType == typeof(string))
             {
-                HandleStaticStringField(fieldInfo, groupName);
+                RegisterTranslatedText(
+                    groupName,
+                    subgroupName,
+                    field.GetValue(null) as string
+                );
                 return;
             }
-            if (fieldInfo.FieldType == typeof(Dictionary<string, string>))
+            if (fieldType == typeof(Dictionary<string, string>))
             {
-                HandleStaticDictionaryField(fieldInfo, groupName);
+                RegisterTranslatedTexts(
+                    groupName,
+                    subgroupName,
+                    field.GetValue(null) as Dictionary<string, string>
+                );
+                return;
+            }
+            if (fieldType.Name == "TemplateTranslations")
+            {
+                var templateTranslations = field.GetValue(null);
+                var textTranslationsField = fieldType.GetField(
+                    "_textTranslations",
+                    BindingFlags.Instance | BindingFlags.NonPublic
+                );
+                RegisterTranslatedTexts(
+                    groupName,
+                    subgroupName,
+                    textTranslationsField.GetValue(templateTranslations)
+                        as Dictionary<string, string>
+                );
             }
         }
 
-        public void HandleStaticStringField(
-            FieldInfo fieldInfo,
-            string groupName
+        public void RegisterTranslatedText(
+            string groupName,
+            string subgroupName,
+            string translatedText
         )
         {
-            if (fieldInfo?.FieldType != typeof(string)) return;
-            var translatedText = fieldInfo.GetValue(null) as string;
             if (translatedText is null) return;
             RegisterTranslatedText(
                 groupName,
-                fieldInfo.Name,
+                subgroupName,
                 null,
                 translatedText
             );
         }
 
-        public void HandleStaticDictionaryField(
-            FieldInfo fieldInfo,
-            string groupName
+        public void RegisterTranslatedTexts(
+            string groupName,
+            string subgroupName,
+            Dictionary<string, string> translatedTexts
         )
         {
-            if (fieldInfo?.FieldType != typeof(Dictionary<string, string>))
-            {
-                return;
-            }
-            var translations =
-                fieldInfo.GetValue(null) as Dictionary<string, string>;
-            if (translations is null || translations.Count == 0) return;
-            foreach (var translation in translations)
+            if (translatedTexts is null || translatedTexts.Count == 0) return;
+            foreach (var translatedText in translatedTexts)
             {
                 RegisterTranslatedText(
                     groupName,
-                    fieldInfo.Name,
-                    translation.Key,
-                    translation.Value
+                    subgroupName,
+                    translatedText.Key,
+                    translatedText.Value
                 );
             }
         }
